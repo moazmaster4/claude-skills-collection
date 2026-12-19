@@ -1,0 +1,59 @@
+{
+  "_comment": "Four combo shapes for OmniRoute routing combos. Each maps a load-bearing requirement to one of the 14 strategies, and names the trade-off you accept. EDIT providers and models before use — every model id here is an illustration from the source members, not a recommendation. Confirm what your install actually serves with GET /api/provider-models. Pass this file (plus a shape name) to scripts/combo-build-and-simulate.sh.",
+  "_strategies": "priority, weighted, round-robin, fill-first, least-used, cost-optimized, auto, random, strict-random, p2c, reset-aware, lkgp, context-optimized, context-relay",
+
+  "cost-first": {
+    "name": "cost-first",
+    "strategy": "cost-optimized",
+    "targets": [
+      { "provider": "google",  "model": "gemini-2.0-flash",   "weight": 1 },
+      { "provider": "openai",  "model": "gpt-4o-mini",        "weight": 1 },
+      { "provider": "anthropic", "model": "claude-sonnet-4-6", "weight": 1 }
+    ],
+    "_why": "cost-optimized picks the cheapest target for the token estimate, deterministically.",
+    "_tradeoff": "It will pick a saturated or slow target if it is still the cheapest. Not for latency-critical paths.",
+    "_do_not_use_when": "Latency or quota limits matter more than price."
+  },
+
+  "latency-first": {
+    "name": "latency-first",
+    "strategy": "p2c",
+    "targets": [
+      { "provider": "openai",    "model": "gpt-4o-mini",        "weight": 1 },
+      { "provider": "google",    "model": "gemini-2.0-flash",   "weight": 1 },
+      { "provider": "anthropic", "model": "claude-sonnet-4-6",  "weight": 1 },
+      { "provider": "openai",    "model": "gpt-4o",             "weight": 1 }
+    ],
+    "_why": "p2c samples 2 targets and picks the better — cheap to evaluate, and it degrades gracefully when one target is slow.",
+    "_tradeoff": "Adds nondeterminism. Needs 3+ targets to be meaningful; with 2 it degenerates to a full scan.",
+    "_do_not_use_when": "You need reproducible per-request routing, or you have exactly 2 targets."
+  },
+
+  "long-context": {
+    "name": "long-context",
+    "strategy": "context-optimized",
+    "targets": [
+      { "provider": "google",    "model": "gemini-2.0-flash",   "weight": 1 },
+      { "provider": "anthropic", "model": "claude-sonnet-4-6",  "weight": 1 },
+      { "provider": "openai",    "model": "gpt-4o",             "weight": 1 }
+    ],
+    "_why": "context-optimized picks the best model for the request's context length, so short requests are not paying for a huge window.",
+    "_tradeoff": "Only pays off when context lengths vary a lot. On uniformly short traffic it is overhead.",
+    "_do_not_use_when": "Contexts are uniformly short — use cost-first instead.",
+    "_if_contexts_exceed_every_window": "Switch strategy to context-relay, which chains models for very long contexts instead of selecting one. Expect extra hops."
+  },
+
+  "resilient": {
+    "name": "resilient",
+    "strategy": "priority",
+    "targets": [
+      { "provider": "anthropic", "model": "claude-sonnet-4-6",  "weight": 1 },
+      { "provider": "openai",    "model": "gpt-4o",             "weight": 1 },
+      { "provider": "google",    "model": "gemini-2.0-flash",   "weight": 1 }
+    ],
+    "_why": "priority always uses targets[0] and falls back on error. Behaviour is one sentence, which is what you want when failover is the point.",
+    "_tradeoff": "It starves every target but the first. This is a failover config, not a load-balancing one.",
+    "_do_not_use_when": "You want load distribution — use weighted or round-robin.",
+    "_note": "Failover is a property of ALL 14 strategies, not something unique to priority. The reason to pick priority is that it is auditable and predictable, not that it is the only strategy that fails over."
+  }
+}

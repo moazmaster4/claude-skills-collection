@@ -1,0 +1,41 @@
+# RTK filter scaffold — TOML schema v1
+#
+# !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+# !  FIELD NAMES IN THIS FILE ARE UNVERIFIED.                                  !
+# !  The source skill (omni-context-rtk) documents the /api/context/rtk/import  !
+# !  endpoint but gives its request body as `{}` and defers to the OpenAPI      !
+# !  spec. Nothing in the family enumerates the real schema.                    !
+# !                                                                             !
+# !  DO NOT install this as-is. Do this instead:                                !
+# !    1. ./scripts/rtk-filter-lifecycle.sh list | jq '.filters[0]'             !
+# !    2. Copy that filter's shape — it is the authoritative schema.            !
+# !    3. Edit only the pattern and the replacement.                            !
+# !    4. ./scripts/rtk-filter-lifecycle.sh validate <this-file>                !
+# !    5. Only install once validation passes.                                  !
+# !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+# Conventional metadata. Names guessed from the endpoint family; confirm before relying.
+schema_version = 1
+id = "example-collapse-repeat-lines"
+description = "Collapse runs of near-identical lines into a single summary line"
+enabled = true
+
+# Filter ordering matters: filters are applied in sequence, so an earlier filter changes the
+# text a later one sees. Keep structural filters (like this one) before prose-level ones.
+priority = 50
+
+# The parts below are the least certain. Whatever the real schema calls them, the intent is:
+#   pattern     — what to match. Anchored to line starts here because collapsing runs of lines
+#                 is a line-oriented operation.
+#   replacement — what to substitute in place of the match.
+#   min_repeat  — only fire once the pattern repeats at least this many times, so short legit
+#                 output is never collapsed.
+[pattern]
+type = "regex"
+value = "^(PASS|FAIL)\\s+.*$"
+flags = "m"
+
+[replacement]
+mode = "collapse"
+summary = "$N similar test-result lines collapsed"
+min_repeat = 5

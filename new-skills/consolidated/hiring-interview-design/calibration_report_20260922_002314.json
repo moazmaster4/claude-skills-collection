@@ -1,0 +1,451 @@
+{
+  "analysis_type": "comprehensive",
+  "data_summary": {
+    "total_candidates": 20,
+    "unique_interviewers": 12,
+    "candidates_per_interviewer": 1.67,
+    "date_range": {
+      "start_date": "2024-01-15T09:00:00+00:00",
+      "end_date": "2024-01-29T11:00:00+00:00",
+      "total_days": 14
+    },
+    "score_statistics": {
+      "mean_individual_scores": 3.34,
+      "std_individual_scores": 0.69,
+      "mean_average_scores": 3.34,
+      "std_average_scores": 0.62
+    },
+    "hire_rate": 0.75,
+    "role_distribution": {
+      "Senior Software Engineer": 9,
+      "Product Manager": 3,
+      "Junior Software Engineer": 2,
+      "Staff Frontend Engineer": 2,
+      "Data Scientist": 1,
+      "DevOps Engineer": 1,
+      "UX Designer": 1,
+      "Engineering Manager": 1
+    }
+  },
+  "generated_at": "2026-09-22T00:23:14.064863",
+  "bias_analysis": {
+    "demographic_bias": {
+      "ethnicity": {
+        "bias_detected": true,
+        "demographic": "ethnicity",
+        "group_statistics": {
+          "asian": {
+            "count": 5,
+            "mean_score": 3.64,
+            "hire_rate": 1.0,
+            "std_score": 0.23021728866442678
+          },
+          "white": {
+            "count": 8,
+            "mean_score": 3.35,
+            "hire_rate": 0.75,
+            "std_score": 0.7819389819088004
+          }
+        },
+        "bias_details": {
+          "hire_rate_disparity": {
+            "max_difference": 0.25,
+            "threshold": 0.1,
+            "group_stats": {
+              "asian": {
+                "count": 5,
+                "mean_score": 3.64,
+                "hire_rate": 1.0,
+                "std_score": 0.23021728866442678
+              },
+              "white": {
+                "count": 8,
+                "mean_score": 3.35,
+                "hire_rate": 0.75,
+                "std_score": 0.7819389819088004
+              }
+            }
+          }
+        },
+        "recommendation": "Significant hire rate disparity detected for ethnicity. Implement structured interviews and diverse panels."
+      },
+      "previous_company_size": {
+        "bias_detected": true,
+        "demographic": "previous_company_size",
+        "group_statistics": {
+          "large": {
+            "count": 9,
+            "mean_score": 3.7444444444444445,
+            "hire_rate": 1.0,
+            "std_score": 0.1424000624219588
+          },
+          "startup": {
+            "count": 5,
+            "mean_score": 2.6,
+            "hire_rate": 0.2,
+            "std_score": 0.6819090848492928
+          }
+        },
+        "bias_details": {
+          "hire_rate_disparity": {
+            "max_difference": 0.8,
+            "threshold": 0.1,
+            "group_stats": {
+              "large": {
+                "count": 9,
+                "mean_score": 3.7444444444444445,
+                "hire_rate": 1.0,
+                "std_score": 0.1424000624219588
+              },
+              "startup": {
+                "count": 5,
+                "mean_score": 2.6,
+                "hire_rate": 0.2,
+                "std_score": 0.6819090848492928
+              }
+            }
+          },
+          "scoring_disparity": {
+            "max_difference": 1.144,
+            "group_stats": {
+              "large": {
+                "count": 9,
+                "mean_score": 3.7444444444444445,
+                "hire_rate": 1.0,
+                "std_score": 0.1424000624219588
+              },
+              "startup": {
+                "count": 5,
+                "mean_score": 2.6,
+                "hire_rate": 0.2,
+                "std_score": 0.6819090848492928
+              }
+            }
+          }
+        },
+        "recommendation": "Significant hire rate disparity detected for previous_company_size. Implement structured interviews and diverse panels."
+      },
+      "university_tier": {
+        "bias_detected": true,
+        "demographic": "university_tier",
+        "group_statistics": {
+          "tier_1": {
+            "count": 11,
+            "mean_score": 3.7,
+            "hire_rate": 1.0,
+            "std_score": 0.16733200530681508
+          },
+          "tier_2": {
+            "count": 6,
+            "mean_score": 3.0666666666666664,
+            "hire_rate": 0.5,
+            "std_score": 0.6055300708194983
+          }
+        },
+        "bias_details": {
+          "hire_rate_disparity": {
+            "max_difference": 0.5,
+            "threshold": 0.1,
+            "group_stats": {
+              "tier_1": {
+                "count": 11,
+                "mean_score": 3.7,
+                "hire_rate": 1.0,
+                "std_score": 0.16733200530681508
+              },
+              "tier_2": {
+                "count": 6,
+                "mean_score": 3.0666666666666664,
+                "hire_rate": 0.5,
+                "std_score": 0.6055300708194983
+              }
+            }
+          },
+          "scoring_disparity": {
+            "max_difference": 0.633,
+            "group_stats": {
+              "tier_1": {
+                "count": 11,
+                "mean_score": 3.7,
+                "hire_rate": 1.0,
+                "std_score": 0.16733200530681508
+              },
+              "tier_2": {
+                "count": 6,
+                "mean_score": 3.0666666666666664,
+                "hire_rate": 0.5,
+                "std_score": 0.6055300708194983
+              }
+            }
+          }
+        },
+        "recommendation": "Significant hire rate disparity detected for university_tier. Implement structured interviews and diverse panels."
+      }
+    },
+    "interviewer_bias": {
+      "interviewer_statistics": {
+        "interviewer_alice": {
+          "total_interviews": 5,
+          "mean_score": 3.5,
+          "std_score": 0.4999999999999999,
+          "hire_rate": 0.8,
+          "score_inflation": {
+            "mean_score": 3.5,
+            "expected_mean": 2.8,
+            "deviation": 0.7,
+            "high_scores_low_variance": true,
+            "four_count_ratio": 0.2,
+            "inflation_detected": true
+          },
+          "consistency_score": 0.6875
+        }
+      },
+      "outlier_interviewers": {},
+      "overall_consistency": {
+        "mean_consistency": 0.688,
+        "std_consistency": 0,
+        "min_consistency": 0.688,
+        "max_consistency": 0.688,
+        "interviewers_analyzed": 1,
+        "target_threshold": 0.8
+      },
+      "recommendations": [
+        "All interviewers performing within expected ranges"
+      ]
+    },
+    "competency_bias": {},
+    "overall_bias_score": 0.8999999999999999
+  },
+  "calibration_analysis": {
+    "multi_interviewer_candidates": 5,
+    "mean_score_standard_deviation": 0.099,
+    "agreement_within_one_point_rate": 1.0,
+    "calibration_quality": "good",
+    "candidate_agreement_details": [
+      {
+        "candidate": "candidate_001",
+        "scores": [
+          3.6,
+          3.5
+        ],
+        "interviewers": [
+          "interviewer_alice",
+          "interviewer_bob"
+        ],
+        "score_std": 0.07071067811865482,
+        "score_range": 0.10000000000000009,
+        "agreement_within_one": true
+      },
+      {
+        "candidate": "candidate_002",
+        "scores": [
+          2.7,
+          2.4
+        ],
+        "interviewers": [
+          "interviewer_alice",
+          "interviewer_charlie"
+        ],
+        "score_std": 0.21213203435596445,
+        "score_range": 0.30000000000000027,
+        "agreement_within_one": true
+      },
+      {
+        "candidate": "candidate_003",
+        "scores": [
+          3.8,
+          3.8
+        ],
+        "interviewers": [
+          "interviewer_david",
+          "interviewer_alice"
+        ],
+        "score_std": 0.0,
+        "score_range": 0.0,
+        "agreement_within_one": true
+      },
+      {
+        "candidate": "candidate_008",
+        "scores": [
+          3.8,
+          3.8
+        ],
+        "interviewers": [
+          "interviewer_grace",
+          "interviewer_henry"
+        ],
+        "score_std": 0.0,
+        "score_range": 0.0,
+        "agreement_within_one": true
+      },
+      {
+        "candidate": "candidate_013",
+        "scores": [
+          4.0,
+          3.7
+        ],
+        "interviewers": [
+          "interviewer_alice",
+          "interviewer_charlie"
+        ],
+        "score_std": 0.21213203435596414,
+        "score_range": 0.2999999999999998,
+        "agreement_within_one": true
+      }
+    ],
+    "target_standards": {
+      "minimum_correlation": 0.7,
+      "maximum_std_deviation": 0.8,
+      "agreement_threshold": 0.75
+    },
+    "recommendations": [
+      "Calibration appears healthy - maintain current practices"
+    ]
+  },
+  "interviewer_analysis": {
+    "interviewer_statistics": {
+      "interviewer_alice": {
+        "total_interviews": 5,
+        "mean_score": 3.5,
+        "std_score": 0.4999999999999999,
+        "hire_rate": 0.8,
+        "score_inflation": {
+          "mean_score": 3.5,
+          "expected_mean": 2.8,
+          "deviation": 0.7,
+          "high_scores_low_variance": true,
+          "four_count_ratio": 0.2,
+          "inflation_detected": true
+        },
+        "consistency_score": 0.6875
+      }
+    },
+    "outlier_interviewers": {},
+    "overall_consistency": {
+      "mean_consistency": 0.688,
+      "std_consistency": 0,
+      "min_consistency": 0.688,
+      "max_consistency": 0.688,
+      "interviewers_analyzed": 1,
+      "target_threshold": 0.8
+    },
+    "recommendations": [
+      "All interviewers performing within expected ranges"
+    ]
+  },
+  "scoring_analysis": {
+    "score_statistics": {
+      "mean_score": 3.34,
+      "std_score": 0.69,
+      "target_mean": 2.8,
+      "target_std": 0.9,
+      "mean_deviation": 0.54,
+      "std_deviation": 0.21
+    },
+    "score_distribution": {
+      "1": {
+        "expected_percentage": 0.1,
+        "actual_percentage": 0.02,
+        "difference": -0.08,
+        "significant_deviation": true
+      },
+      "2": {
+        "expected_percentage": 0.25,
+        "actual_percentage": 0.15,
+        "difference": -0.1,
+        "significant_deviation": true
+      },
+      "3": {
+        "expected_percentage": 0.45,
+        "actual_percentage": 0.49,
+        "difference": 0.04,
+        "significant_deviation": false
+      },
+      "4": {
+        "expected_percentage": 0.2,
+        "actual_percentage": 0.34,
+        "difference": 0.14,
+        "significant_deviation": true
+      }
+    },
+    "level_pass_rates": {
+      "senior": {
+        "actual_pass_rate": 0.667,
+        "expected_pass_rate": 0.15,
+        "difference": 0.517,
+        "sample_size": 9
+      },
+      "mid": {
+        "actual_pass_rate": 0.857,
+        "expected_pass_rate": 0.2,
+        "difference": 0.657,
+        "sample_size": 7
+      }
+    },
+    "overall_assessment": "poor"
+  },
+  "recommendations": [
+    {
+      "priority": "high",
+      "category": "bias_mitigation",
+      "title": "Address Ethnicity Bias",
+      "description": "Significant hire rate disparity detected for ethnicity. Implement structured interviews and diverse panels.",
+      "actions": [
+        "Conduct unconscious bias training focused on this demographic",
+        "Review and standardize interview questions",
+        "Implement diverse interview panels",
+        "Monitor hiring metrics by demographic group"
+      ]
+    },
+    {
+      "priority": "high",
+      "category": "bias_mitigation",
+      "title": "Address Previous Company Size Bias",
+      "description": "Significant hire rate disparity detected for previous_company_size. Implement structured interviews and diverse panels.",
+      "actions": [
+        "Conduct unconscious bias training focused on this demographic",
+        "Review and standardize interview questions",
+        "Implement diverse interview panels",
+        "Monitor hiring metrics by demographic group"
+      ]
+    },
+    {
+      "priority": "high",
+      "category": "bias_mitigation",
+      "title": "Address University Tier Bias",
+      "description": "Significant hire rate disparity detected for university_tier. Implement structured interviews and diverse panels.",
+      "actions": [
+        "Conduct unconscious bias training focused on this demographic",
+        "Review and standardize interview questions",
+        "Implement diverse interview panels",
+        "Monitor hiring metrics by demographic group"
+      ]
+    },
+    {
+      "priority": "medium",
+      "category": "scoring_standards",
+      "title": "Adjust Scoring Standards",
+      "description": "Scoring patterns deviate significantly from expected distribution",
+      "actions": [
+        "Review and communicate target score distributions",
+        "Provide examples for each score level",
+        "Monitor pass rates by role level",
+        "Adjust hiring bar if consistently too high/low"
+      ]
+    }
+  ],
+  "calibration_health_score": {
+    "overall_score": 0.492,
+    "health_category": "poor",
+    "component_scores": {
+      "bias": 0.1,
+      "calibration": 1.0,
+      "interviewer_consistency": 0.688,
+      "scoring_patterns": 0.2
+    },
+    "improvement_priority": [
+      "bias",
+      "scoring_patterns"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "//": "MCP client configs for OmniRoute. Source: omni-mcp (curated).",
+  "//note-transports": "stdio is local IPC (no open port). SSE and Streamable HTTP are the remote transports: GET $OMNIROUTE_URL/api/mcp/sse and POST $OMNIROUTE_URL/api/mcp/stream.",
+  "//note-secret": "The KEY fields are placeholders. Inject the key from a secret store or a profile, not from version control. OMNIROUTE_KEY grants real spend.",
+  "//note-scopes": "Tools are permission-scoped (chat-only, memory-readonly, full-admin, ...). Pass the narrowest scope that can do the job, via the --scope CLI arg or the X-Omniroute-Scope header.",
+
+  "claude-desktop": {
+    "//file": "~/Library/Application Support/Claude/claude_desktop_config.json",
+    "mcpServers": {
+      "omniroute": {
+        "command": "npx",
+        "args": ["-y", "omniroute", "--mcp"],
+        "env": {
+          "OMNIROUTE_KEY": "<inject-from-secret-store>"
+        }
+      }
+    }
+  },
+
+  "cursor-or-vscode": {
+    "mcp": {
+      "servers": {
+        "omniroute": {
+          "url": "http://localhost:20128/api/mcp/sse",
+          "headers": {
+            "Authorization": "Bearer <inject-from-secret-store>"
+          }
+        }
+      }
+    }
+  },
+
+  "tool-groups": {
+    "//": "Names as tabulated by omni-mcp. Note memory_* and skill_* are UNPREFIXED.",
+    "health":    ["omniroute_get_health"],
+    "combos":    ["omniroute_list_combos", "omniroute_get_combo_metrics", "omniroute_switch_combo"],
+    "routing":   ["omniroute_simulate_route", "omniroute_best_combo_for_task", "omniroute_explain_route"],
+    "providers": ["omniroute_get_provider_metrics", "omniroute_check_quota", "omniroute_route_request"],
+    "budget":    ["omniroute_set_budget_guard", "omniroute_set_routing_strategy", "omniroute_set_resilience_profile"],
+    "testing":   ["omniroute_test_combo"],
+    "memory":    ["memory_add", "memory_search", "memory_delete"],
+    "skills":    ["skill_invoke", "skill_list", "skill_describe", "skill_register"],
+    "cache":     ["omniroute_cache_stats", "omniroute_cache_flush"],
+    "admin":     ["omniroute_db_health_check", "omniroute_sync_pricing", "omniroute_get_session_snapshot"]
+  },
+
+  "ground-truth": {
+    "//": "The member's own counts contradict each other (frontmatter: 37 tools / 16 scopes; body: 13 scopes; table: 26 tools). Never quote any of them. Ask the server:",
+    "list-tools": "GET $OMNIROUTE_URL/api/mcp/tools",
+    "list-tools-cli": "omniroute mcp tools"
+  }
+}

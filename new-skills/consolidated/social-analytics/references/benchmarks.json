@@ -1,0 +1,82 @@
+{
+  "_note": "Machine-readable mirror of references/platform-benchmarks.md. If you edit one, edit the other. All figures are industry approximations compiled from public benchmark reports (Hootsuite, Sprout Social, Rival IQ, Socialinsider) and are NOT verified against a live source for the current quarter. Treat them as orientation, not truth. The engagement-rate figures are computed on a REACH basis (engagements / reach); follower-basis benchmarks are systematically higher and must not be mixed with these.",
+  "_last_reviewed": "2026-09-17",
+  "_verification": "unverified",
+
+  "engagement_rate": {
+    "instagram": { "average": 1.22, "good_min": 3.0, "excellent_min": 6.0 },
+    "facebook": { "average": 0.07, "good_min": 0.5, "excellent_min": 1.0 },
+    "twitter": { "average": 0.05, "good_min": 0.1, "excellent_min": 0.5 },
+    "linkedin": { "average": 2.0, "good_min": 3.0, "excellent_min": 5.0 },
+    "tiktok": { "average": 5.96, "good_min": 8.0, "excellent_min": 15.0 }
+  },
+
+  "ctr_organic": {
+    "instagram": { "average": 0.22, "good_min": 0.5, "excellent_min": 1.0 },
+    "facebook": { "average": 0.90, "good_min": 1.5, "excellent_min": 2.5 },
+    "twitter": { "average": 0.86, "good_min": 1.5, "excellent_min": 2.0 },
+    "linkedin": { "average": 0.44, "good_min": 1.0, "excellent_min": 2.0 },
+    "tiktok": { "average": 0.30, "good_min": 0.5, "excellent_min": 1.0 }
+  },
+
+  "ctr_paid": {
+    "facebook": { "average": 0.90, "good_min": 1.5, "excellent_min": 2.0 },
+    "instagram": { "average": 0.58, "good_min": 1.0, "excellent_min": 1.5 },
+    "linkedin": { "average": 0.44, "good_min": 0.8, "excellent_min": 1.2 },
+    "twitter": { "average": 1.55, "good_min": 2.0, "excellent_min": 3.0 },
+    "tiktok": { "average": 0.84, "good_min": 1.5, "excellent_min": 2.0 }
+  },
+
+  "cpc": {
+    "facebook": { "average": 0.97, "low_max": 0.50, "range": [0.50, 2.00] },
+    "instagram": { "average": 1.20, "low_max": 0.70, "range": [0.70, 3.00] },
+    "linkedin": { "average": 5.26, "low_max": 3.00, "range": [3.00, 8.00] },
+    "twitter": { "average": 0.38, "low_max": 0.25, "range": [0.25, 1.00] },
+    "tiktok": { "average": 1.00, "low_max": 0.50, "range": [0.50, 2.00] }
+  },
+
+  "cpm": {
+    "facebook": { "average": 7.19, "low_max": 5.0, "range": [5.0, 15.0] },
+    "instagram": { "average": 7.91, "low_max": 5.0, "range": [5.0, 15.0] },
+    "linkedin": { "average": 33.80, "low_max": 20.0, "range": [20.0, 50.0] },
+    "twitter": { "average": 6.46, "low_max": 4.0, "range": [4.0, 12.0] },
+    "tiktok": { "average": 10.00, "low_max": 6.0, "range": [6.0, 15.0] }
+  },
+
+  "cpe": {
+    "facebook": { "average": 0.12, "good_max": 0.08 },
+    "instagram": { "average": 0.15, "good_max": 0.10 },
+    "linkedin": { "average": 0.80, "good_max": 0.50 },
+    "twitter": { "average": 0.08, "good_max": 0.05 },
+    "tiktok": { "average": 0.10, "good_max": 0.06 }
+  },
+
+  "industry_engagement": {
+    "_note": "Instagram / Facebook / LinkedIn average engagement rate by industry.",
+    "retail": { "instagram": 1.0, "facebook": 0.08, "linkedin": 1.8 },
+    "technology": { "instagram": 0.9, "facebook": 0.06, "linkedin": 2.5 },
+    "healthcare": { "instagram": 1.5, "facebook": 0.12, "linkedin": 2.2 },
+    "finance": { "instagram": 0.8, "facebook": 0.05, "linkedin": 2.8 },
+    "food_and_beverage": { "instagram": 1.8, "facebook": 0.15, "linkedin": 1.5 },
+    "travel": { "instagram": 1.4, "facebook": 0.10, "linkedin": 1.9 },
+    "b2b_services": { "instagram": 0.7, "facebook": 0.04, "linkedin": 3.2 }
+  },
+
+  "engagement_value_tiered": {
+    "_note": "Estimated media-equivalent value per action. Assumption, not measured revenue. Used only when the user cannot supply real revenue or conversion data.",
+    "like": 0.50,
+    "comment": 2.00,
+    "share": 5.00,
+    "save": 3.00,
+    "click": 1.50,
+    "follow": 10.00
+  },
+
+  "posting_frequency": {
+    "instagram": { "minimum": 3, "optimal": "1-2/day", "maximum": 3 },
+    "facebook": { "minimum": 3, "optimal": "1/day", "maximum": 2 },
+    "linkedin": { "minimum": 2, "optimal": "1/day", "maximum": 2 },
+    "twitter": { "minimum": 1, "optimal": "3-5/day", "maximum": 10 },
+    "tiktok": { "minimum": 3, "optimal": "1-3/day", "maximum": 5 }
+  }
+}

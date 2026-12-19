@@ -1,0 +1,31 @@
+{
+  "ecosystem": {
+    "technology": "Svelte",
+    "github": {
+      "stars": 78000,
+      "forks": 4100,
+      "contributors": 680,
+      "commits_last_month": 45,
+      "avg_issue_response_hours": 36,
+      "issue_resolution_rate": 0.72,
+      "releases_per_year": 8,
+      "active_maintainers": 5
+    },
+    "npm": {
+      "weekly_downloads": 420000,
+      "version": "4.2.8",
+      "dependencies_count": 0,
+      "days_since_last_publish": 21
+    },
+    "community": {
+      "stackoverflow_questions": 8500,
+      "job_postings": 1200,
+      "tutorials_count": 350,
+      "forum_members": 25000
+    },
+    "corporate_backing": {
+      "type": "community_led",
+      "funding_millions": 0
+    }
+  }
+}

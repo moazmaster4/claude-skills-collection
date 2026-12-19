@@ -1,0 +1,44 @@
+{
+  "campaign_metrics": {
+    "platform": "instagram",
+    "total_posts": 3,
+    "total_engagements": 1521,
+    "total_reach": 18200,
+    "total_impressions": 27700,
+    "total_clicks": 430,
+    "avg_engagement_rate": 8.36,
+    "ctr": 1.55
+  },
+  "roi_metrics": {
+    "total_spend": 500,
+    "cost_per_engagement": 0.33,
+    "cost_per_click": 1.16,
+    "estimated_engagement_value": 2167.5,
+    "roi_percentage": 333.5
+  },
+  "top_posts": [
+    {
+      "post_id": "post_003",
+      "engagement_rate": 8.85
+    },
+    {
+      "post_id": "post_001",
+      "engagement_rate": 8.27
+    },
+    {
+      "post_id": "post_002",
+      "engagement_rate": 8.18
+    }
+  ],
+  "insights": {
+    "overall_health": "excellent",
+    "benchmark_comparison": {
+      "engagement_status": "excellent",
+      "engagement_benchmark_pct": 1.22,
+      "engagement_actual_pct": 8.36,
+      "ctr_status": "excellent",
+      "ctr_benchmark_pct": 0.22,
+      "ctr_actual_pct": 1.55
+    }
+  }
+}

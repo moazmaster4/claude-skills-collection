@@ -1,0 +1,210 @@
+{
+  "alerts": [
+    {
+      "alert": "HighLatency",
+      "expr": "histogram_quantile(0.95, rate(http_request_duration_seconds_bucket{service=\"payment-service\"}[5m])) > 0.5",
+      "for": "5m",
+      "labels": {
+        "severity": "warning",
+        "service": "payment-service",
+        "team": "payments"
+      },
+      "annotations": {
+        "summary": "High request latency detected",
+        "description": "95th percentile latency is {{ $value }}s for payment-service",
+        "runbook_url": "https://runbooks.company.com/high-latency",
+        "threshold_recommendations": "Consider parameterizing thresholds"
+      },
+      "historical_data": {
+        "fires_per_day": 2.5,
+        "false_positive_rate": 0.15,
+        "average_duration_minutes": 12
+      }
+    },
+    {
+      "alert": "ServiceDown",
+      "expr": "up{service=\"payment-service\"} == 0",
+      "labels": {
+        "severity": "critical",
+        "service": "payment-service",
+        "team": "payments"
+      },
+      "annotations": {
+        "summary": "Payment service is down",
+        "description": "Payment service has been down for more than 1 minute",
+        "runbook_url": "https://runbooks.company.com/service-down",
+        "threshold_recommendations": "Consider parameterizing thresholds"
+      },
+      "historical_data": {
+        "fires_per_day": 0.1,
+        "false_positive_rate": 0.05,
+        "average_duration_minutes": 3
+      },
+      "for": "5m"
+    },
+    {
+      "alert": "HighErrorRate",
+      "expr": "sum(rate(http_requests_total{service=\"payment-service\",code=~\"5..\"}[5m])) / sum(rate(http_requests_total{service=\"payment-service\"}[5m])) > 0.01",
+      "for": "2m",
+      "labels": {
+        "severity": "warning",
+        "service": "payment-service",
+        "team": "payments"
+      },
+      "annotations": {
+        "summary": "High error rate detected",
+        "description": "Error rate is {{ $value | humanizePercentage }} for payment-service",
+        "runbook_url": "https://runbooks.company.com/high-error-rate",
+        "threshold_recommendations": "Consider parameterizing thresholds; Analyze historical data and adjust threshold"
+      },
+      "historical_data": {
+        "fires_per_day": 1.8,
+        "false_positive_rate": 0.25,
+        "average_duration_minutes": 8
+      }
+    },
+    {
+      "alert": "HighCPUUsage",
+      "expr": "rate(process_cpu_seconds_total{service=\"payment-service\"}[5m]) * 100 > 80",
+      "labels": {
+        "severity": "warning",
+        "service": "payment-service",
+        "team": "payments"
+      },
+      "annotations": {
+        "summary": "High CPU usage",
+        "description": "CPU usage is {{ $value }}% for payment-service",
+        "optimization_note": "Review threshold - potentially too sensitive",
+        "threshold_recommendations": "Consider parameterizing thresholds; Add a \"for\" clause so the condition must persist before firing; Analyze historical data and adjust threshold"
+      },
+      "historical_data": {
+        "fires_per_day": 15.2,
+        "false_positive_rate": 0.8,
+        "average_duration_minutes": 45
+      },
+      "for": "5m"
+    },
+    {
+      "alert": "HighMemoryUsage",
+      "expr": "process_resident_memory_bytes{service=\"payment-service\"} / process_virtual_memory_max_bytes{service=\"payment-service\"} * 100 > 85",
+      "labels": {
+        "severity": "info",
+        "service": "payment-service",
+        "team": "payments"
+      },
+      "annotations": {
+        "summary": "High memory usage",
+        "description": "Memory usage is {{ $value }}% for payment-service",
+        "threshold_recommendations": "Consider parameterizing thresholds; Add a \"for\" clause so the condition must persist before firing; Analyze historical data and adjust threshold"
+      },
+      "historical_data": {
+        "fires_per_day": 8.5,
+        "false_positive_rate": 0.6,
+        "average_duration_minutes": 30
+      },
+      "for": "5m"
+    },
+    {
+      "alert": "DatabaseConnectionPoolExhaustion",
+      "expr": "db_connections_active{service=\"payment-service\"} / db_connections_max{service=\"payment-service\"} > 0.9",
+      "for": "1m",
+      "labels": {
+        "severity": "critical",
+        "service": "payment-service",
+        "team": "payments"
+      },
+      "annotations": {
+        "summary": "Database connection pool near exhaustion",
+        "description": "Connection pool utilization is {{ $value | humanizePercentage }}",
+        "runbook_url": "https://runbooks.company.com/db-connections",
+        "threshold_recommendations": "Consider parameterizing thresholds"
+      },
+      "historical_data": {
+        "fires_per_day": 0.3,
+        "false_positive_rate": 0.1,
+        "average_duration_minutes": 5
+      }
+    },
+    {
+      "alert": "LowTraffic",
+      "expr": "sum(rate(http_requests_total{service=\"payment-service\"}[5m])) < 10",
+      "for": "10m",
+      "labels": {
+        "severity": "warning",
+        "service": "payment-service",
+        "team": "payments"
+      },
+      "annotations": {
+        "summary": "Unusually low traffic",
+        "description": "Request rate is {{ $value }} RPS, which is unusually low",
+        "optimization_note": "Review threshold - potentially too sensitive",
+        "threshold_recommendations": "Consider parameterizing thresholds; Analyze historical data and adjust threshold"
+      },
+      "historical_data": {
+        "fires_per_day": 12.0,
+        "false_positive_rate": 0.9,
+        "average_duration_minutes": 120
+      }
+    },
+    {
+      "alert": "VeryLowErrorRate",
+      "expr": "sum(rate(http_requests_total{service=\"payment-service\",code=~\"5..\"}[5m])) / sum(rate(http_requests_total{service=\"payment-service\"}[5m])) > 0.001",
+      "labels": {
+        "severity": "info",
+        "service": "payment-service",
+        "team": "payments"
+      },
+      "annotations": {
+        "summary": "Error rate above 0.1%",
+        "description": "Error rate is {{ $value | humanizePercentage }}",
+        "optimization_note": "Review threshold - potentially too sensitive",
+        "threshold_recommendations": "Consider parameterizing thresholds; Add a \"for\" clause so the condition must persist before firing; Analyze historical data and adjust threshold"
+      },
+      "historical_data": {
+        "fires_per_day": 25.0,
+        "false_positive_rate": 0.95,
+        "average_duration_minutes": 5
+      },
+      "for": "5m"
+    },
+    {
+      "alert": "DiskUsageHigh",
+      "expr": "disk_usage_percent{service=\"payment-service\"} > 85",
+      "labels": {
+        "severity": "warning",
+        "service": "payment-service",
+        "team": "payments"
+      },
+      "annotations": {
+        "summary": "Disk usage high",
+        "description": "Disk usage is {{ $value }}%",
+        "threshold_recommendations": "Consider parameterizing thresholds; Add a \"for\" clause so the condition must persist before firing; Analyze historical data and adjust threshold"
+      },
+      "historical_data": {
+        "fires_per_day": 3.2,
+        "false_positive_rate": 0.4,
+        "average_duration_minutes": 240
+      },
+      "for": "5m"
+    },
+    {
+      "alert": "HighErrorRate",
+      "expr": "sum(rate(http_requests_total{code=~\"5..\"}[5m])) / sum(rate(http_requests_total[5m])) > 0.01",
+      "for": "5m",
+      "labels": {
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "High error rate detected",
+        "description": "Error rate is above 1% for 5 minutes.",
+        "generated": "true"
+      }
+    }
+  ],
+  "optimization_metadata": {
+    "optimized_at": "2026-09-18T12:59:01.865548Z",
+    "original_count": 10,
+    "optimized_count": 10,
+    "changes_applied": []
+  }
+}

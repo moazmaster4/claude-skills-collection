@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "files_in_diff": 1,
+  "total_change_lines": 4,
+  "noise_lines": 2,
+  "noise_ratio": 0.5,
+  "verdict": "VERY_NOISY",
+  "file_results": [
+    {
+      "file": "other.py",
+      "findings": [
+        {
+          "category": "quote-style-swap",
+          "line": "-    return \"hello\" \u2192 +    return 'hello'"
+        },
+        {
+          "category": "quote-style-swap",
+          "line": "-    return \"world\" \u2192 +    return 'world'"
+        }
+      ]
+    }
+  ]
+}

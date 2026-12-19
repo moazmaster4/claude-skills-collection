@@ -1,0 +1,18 @@
+# Prompt registry index — blank template.
+# Copy into your repo as prompts/registry.yaml and fill in.
+# Schema documented in the prompt-ops skill (Mode 1).
+
+prompts:
+  - id: <slug>                      # stable identifier, e.g. summarizer
+    description: "<what this prompt does, in one line>"
+    owner: <team-or-person>         # accountable owner
+    model: <model-id>               # model this version was eval'd against
+    model_version_pin: <snapshot>   # provider model snapshot/date; re-eval if it moves
+    versions:
+      - version: <semver>           # e.g. 1.1.0
+        file: <slug>/v<semver>.md   # path to prompt content
+        status: <draft|staging|production|archived>
+        promoted_at: <ISO date>
+        promoted_by: <actor>
+        eval_score: <0.0-1.0>       # score at time of promotion
+        judge_version: <judge slug/version>  # judge prompt that produced eval_score

@@ -1,0 +1,684 @@
+{
+ "velocity_analysis": {
+  "summary": {
+   "total_sprints": 6,
+   "velocity_stats": {
+    "mean": 20.166666666666668,
+    "median": 20.0,
+    "min": 17,
+    "max": 24,
+    "total_points": 121
+   },
+   "commitment_analysis": {
+    "average_commitment_ratio": 0.9075307422046552,
+    "commitment_consistency": 0.17889820455801825,
+    "sprints_under_committed": 3,
+    "sprints_over_committed": 2
+   },
+   "scope_change_analysis": {
+    "average_scope_change": 0.22586752619361317,
+    "scope_change_volatility": 0.1828476660567787
+   },
+   "rolling_averages": {
+    "3": [
+     null,
+     null,
+     19.333333333333332,
+     20.666666666666668,
+     19.333333333333332,
+     21.0
+    ],
+    "5": [
+     null,
+     null,
+     19.333333333333332,
+     20.0,
+     19.4,
+     20.6
+    ],
+    "8": [
+     null,
+     null,
+     19.333333333333332,
+     20.0,
+     19.4,
+     20.166666666666668
+    ]
+   },
+   "volatility": {
+    "volatility": "low",
+    "coefficient_of_variation": 0.13088153980052333,
+    "standard_deviation": 2.6394443859772205,
+    "mean_velocity": 20.166666666666668,
+    "velocity_range": 7,
+    "range_ratio": 0.3471074380165289,
+    "min_velocity": 17,
+    "max_velocity": 24
+   }
+  },
+  "trend_analysis": {
+   "trend": "stable",
+   "slope": 0.6,
+   "relative_slope": 0.029752066115702476,
+   "correlation": 0.42527784332026836,
+   "confidence": 0.42527784332026836,
+   "recent_sprints_analyzed": 6,
+   "average_velocity": 20.166666666666668
+  },
+  "forecasting": {
+   "sprints_ahead": 6,
+   "historical_sprints_used": 6,
+   "mean_velocity": 20.166666666666668,
+   "velocity_std_dev": 2.6394443859772205,
+   "forecasted_totals": {
+    "50%": 120.88972301359854,
+    "70%": 124.27554779722755,
+    "85%": 127.67853352463291,
+    "95%": 131.50542386861758
+   },
+   "average_per_sprint": 20.166666666666668,
+   "expected_total": 121.0
+  },
+  "anomalies": [],
+  "recommendations": [
+   "Good velocity stability. Continue current practices."
+  ]
+ },
+ "sprint_health": {
+  "overall_score": 78.29730111130976,
+  "health_grade": "good",
+  "dimension_scores": {
+   "commitment_reliability": {
+    "score": 96.84062928511811,
+    "grade": "excellent",
+    "average_commitment": 0.9075307422046552,
+    "consistency": 0.8211017954419817,
+    "commitment_ratios": [
+     0.782608695652174,
+     1.0,
+     0.7916666666666666,
+     1.1,
+     0.68,
+     1.0909090909090908
+    ],
+    "details": "Average commitment: 90.8%, Consistency: 82.1%"
+   },
+   "scope_stability": {
+    "score": 54.82649476127737,
+    "grade": "poor",
+    "average_scope_change": 0.22586752619361317,
+    "scope_change_ratios": [
+     0.21739130434782608,
+     0.09523809523809523,
+     0.2916666666666667,
+     0.1,
+     0.56,
+     0.09090909090909091
+    ],
+    "details": "Average scope change: 22.6%"
+   },
+   "blocker_resolution": {
+    "score": 51.666666666666664,
+    "grade": "poor",
+    "average_resolution_time": 4.666666666666667,
+    "total_blockers": 5,
+    "resolved_blockers": 3,
+    "details": "Average resolution: 4.7 days from 5 blockers"
+   },
+   "ceremony_engagement": {
+    "score": 92.30625,
+    "grade": "excellent",
+    "average_ceremony_score": 0.9320416666666667,
+    "ceremony_details": {
+     "daily_standup": [
+      {
+       "sprint": 1,
+       "attendance": 0.92,
+       "engagement": 0.85,
+       "score": 0.899
+      },
+      {
+       "sprint": 2,
+       "attendance": 0.94,
+       "engagement": 0.88,
+       "score": 0.9219999999999999
+      },
+      {
+       "sprint": 3,
+       "attendance": 0.88,
+       "engagement": 0.82,
+       "score": 0.862
+      },
+      {
+       "sprint": 4,
+       "attendance": 0.96,
+       "engagement": 0.9,
+       "score": 0.942
+      },
+      {
+       "sprint": 5,
+       "attendance": 0.75,
+       "engagement": 0.7,
+       "score": 0.7349999999999999
+      },
+      {
+       "sprint": 6,
+       "attendance": 0.98,
+       "engagement": 0.93,
+       "score": 0.965
+      }
+     ],
+     "sprint_planning": [
+      {
+       "sprint": 1,
+       "attendance": 1.0,
+       "engagement": 0.9,
+       "score": 0.97
+      },
+      {
+       "sprint": 2,
+       "attendance": 1.0,
+       "engagement": 0.92,
+       "score": 0.976
+      },
+      {
+       "sprint": 3,
+       "attendance": 0.96,
+       "engagement": 0.85,
+       "score": 0.9269999999999999
+      },
+      {
+       "sprint": 4,
+       "attendance": 1.0,
+       "engagement": 0.94,
+       "score": 0.982
+      },
+      {
+       "sprint": 5,
+       "attendance": 0.8,
+       "engagement": 0.75,
+       "score": 0.7849999999999999
+      },
+      {
+       "sprint": 6,
+       "attendance": 1.0,
+       "engagement": 0.96,
+       "score": 0.988
+      }
+     ],
+     "sprint_review": [
+      {
+       "sprint": 1,
+       "attendance": 0.96,
+       "engagement": 0.88,
+       "score": 0.9359999999999999
+      },
+      {
+       "sprint": 2,
+       "attendance": 1.0,
+       "engagement": 0.9,
+       "score": 0.97
+      },
+      {
+       "sprint": 3,
+       "attendance": 0.92,
+       "engagement": 0.83,
+       "score": 0.893
+      },
+      {
+       "sprint": 4,
+       "attendance": 1.0,
+       "engagement": 0.92,
+       "score": 0.976
+      },
+      {
+       "sprint": 5,
+       "attendance": 0.85,
+       "engagement": 0.78,
+       "score": 0.829
+      },
+      {
+       "sprint": 6,
+       "attendance": 1.0,
+       "engagement": 0.94,
+       "score": 0.982
+      }
+     ],
+     "retrospective": [
+      {
+       "sprint": 1,
+       "attendance": 1.0,
+       "engagement": 0.95,
+       "score": 0.9849999999999999
+      },
+      {
+       "sprint": 2,
+       "attendance": 1.0,
+       "engagement": 0.93,
+       "score": 0.979
+      },
+      {
+       "sprint": 3,
+       "attendance": 1.0,
+       "engagement": 0.87,
+       "score": 0.961
+      },
+      {
+       "sprint": 4,
+       "attendance": 1.0,
+       "engagement": 0.95,
+       "score": 0.9849999999999999
+      },
+      {
+       "sprint": 5,
+       "attendance": 0.95,
+       "engagement": 0.88,
+       "score": 0.9289999999999999
+      },
+      {
+       "sprint": 6,
+       "attendance": 1.0,
+       "engagement": 0.97,
+       "score": 0.9909999999999999
+      }
+     ]
+    },
+    "details": "Average ceremony engagement: 93.2%"
+   },
+   "story_completion_distribution": {
+    "score": 93.26086956521739,
+    "grade": "excellent",
+    "average_completion_ratio": 0.8194444444444444,
+    "story_analysis": {
+     "total_stories": 23,
+     "completed_stories": 19,
+     "blocked_stories": 5,
+     "partial_completion": 0
+    },
+    "details": "Average story completion: 81.9%"
+   },
+   "velocity_predictability": {
+    "score": 75.3677690299215,
+    "grade": "good",
+    "coefficient_of_variation": 0.13088153980052333,
+    "mean_velocity": 20.166666666666668,
+    "velocity_std_dev": 2.6394443859772205,
+    "details": "Velocity CV: 13.1% (lower is more predictable)"
+   }
+  },
+  "detailed_metrics": {
+   "sprint_count": 6,
+   "date_range": {
+    "start": "2024-01-08",
+    "end": "2024-03-29"
+   },
+   "team_metrics": {
+    "average_team_size": 4.833333333333333,
+    "team_size_stability": 0.408248290463863
+   },
+   "story_metrics": {
+    "total_stories": 23,
+    "average_story_points": 6.043478260869565,
+    "completed_stories": 19,
+    "blocked_stories": 5
+   },
+   "blocker_metrics": {
+    "total_blockers": 5,
+    "resolved_blockers": 3,
+    "average_resolution_days": 4.666666666666667
+   }
+  },
+  "recommendations": [
+   "Excellent Commitment Reliability! Document and share best practices.",
+   "Excellent Ceremony Engagement! Document and share best practices.",
+   "Excellent Story Completion Distribution! Document and share best practices."
+  ]
+ },
+ "retrospective_analysis": {
+  "summary": {
+   "total_retrospectives": 6,
+   "date_range": {
+    "first": "2024-01-19",
+    "last": "2024-03-29",
+    "span_sprints": 6
+   },
+   "average_duration": 74.16666666666667,
+   "average_attendance": 0.9333333333333333
+  },
+  "action_item_analysis": {
+   "total_action_items": 15,
+   "completion_rate": 0.4666666666666667,
+   "completed_items": 7,
+   "average_completion_time": 1,
+   "status_distribution": {
+    "completed": 7,
+    "not_started": 3,
+    "cancelled": 1,
+    "blocked": 1,
+    "in_progress": 3
+   },
+   "priority_analysis": {
+    "high": {
+     "total": 6,
+     "completed": 3,
+     "completion_rate": 0.5
+    },
+    "medium": {
+     "total": 6,
+     "completed": 2,
+     "completion_rate": 0.3333333333333333
+    },
+    "low": {
+     "total": 3,
+     "completed": 2,
+     "completion_rate": 0.6666666666666666
+    }
+   },
+   "owner_performance": {
+    "Sarah Chen": {
+     "total": 6,
+     "completed": 4,
+     "completion_rate": 0.6666666666666666
+    },
+    "Bob Wilson": {
+     "total": 4,
+     "completed": 1,
+     "completion_rate": 0.25
+    },
+    "Jane Smith": {
+     "total": 2,
+     "completed": 1,
+     "completion_rate": 0.5
+    },
+    "Alice Brown": {
+     "total": 1,
+     "completed": 0,
+     "completion_rate": 0.0
+    },
+    "John Doe": {
+     "total": 2,
+     "completed": 1,
+     "completion_rate": 0.5
+    }
+   },
+   "overdue_items": 8,
+   "overdue_rate": 0.5333333333333333
+  },
+  "theme_analysis": {
+   "recurring_themes": {
+    "communication": {
+     "frequency": 0.6666666666666666,
+     "average_mentions": 1.25,
+     "trend": {
+      "direction": "decreasing",
+      "slope": -0.3,
+      "strength": 0.7745966692414834,
+      "correlation": -0.7745966692414834
+     },
+     "first_appearance": 1,
+     "last_appearance": 6,
+     "total_mentions": 5
+    },
+    "process": {
+     "frequency": 1.0,
+     "average_mentions": 2,
+     "trend": {
+      "direction": "decreasing",
+      "slope": -0.17142857142857143,
+      "strength": 0.50709255283711,
+      "correlation": -0.50709255283711
+     },
+     "first_appearance": 1,
+     "last_appearance": 6,
+     "total_mentions": 12
+    },
+    "technical": {
+     "frequency": 0.8333333333333334,
+     "average_mentions": 1.4,
+     "trend": {
+      "direction": "increasing",
+      "slope": 0.1,
+      "strength": 0.2886751345948129,
+      "correlation": 0.2886751345948129
+     },
+     "first_appearance": 1,
+     "last_appearance": 6,
+     "total_mentions": 7
+    },
+    "team_dynamics": {
+     "frequency": 1.0,
+     "average_mentions": 2.5,
+     "trend": {
+      "direction": "increasing",
+      "slope": 0.42857142857142855,
+      "strength": 0.7644707871564383,
+      "correlation": 0.7644707871564383
+     },
+     "first_appearance": 1,
+     "last_appearance": 6,
+     "total_mentions": 15
+    }
+   },
+   "sentiment_trends": {
+    "positive": {
+     "average_score": 0.5972222222222222,
+     "trend": {
+      "direction": "increasing",
+      "slope": 0.01190476190476191,
+      "strength": 0.14565852997686485,
+      "correlation": 0.14565852997686485
+     },
+     "volatility": 0.1529039882724765
+    },
+    "negative": {
+     "average_score": 0.3194444444444444,
+     "trend": {
+      "direction": "increasing",
+      "slope": 0.011904761904761906,
+      "strength": 0.20107527656666596,
+      "correlation": 0.20107527656666596
+     },
+     "volatility": 0.11076334465209381
+    },
+    "neutral": {
+     "average_score": 0.08333333333333333,
+     "trend": {
+      "direction": "decreasing",
+      "slope": -0.02380952380952381,
+      "strength": 0.31943828249996997,
+      "correlation": -0.31943828249996997
+     },
+     "volatility": 0.13944333775567924
+    }
+   },
+   "persistent_issues": [
+    {
+     "theme": "technical",
+     "frequency": 0.8333333333333334,
+     "severity": 1.4,
+     "trend": "increasing"
+    }
+   ],
+   "total_themes_identified": 5,
+   "themes_per_retro": 3.6666666666666665
+  },
+  "improvement_trends": {
+   "trend_analysis": {
+    "action_items_per_retro": {
+     "values": [
+      3,
+      2,
+      3,
+      2,
+      3,
+      2
+     ],
+     "trend": {
+      "direction": "decreasing",
+      "slope": -0.08571428571428572,
+      "strength": 0.29277002188455997,
+      "correlation": -0.29277002188455997
+     },
+     "average": 2.5,
+     "latest": 2,
+     "change_from_first": -0.3333333333333333
+    },
+    "attendance_rate": {
+     "values": [
+      1.0,
+      1.0,
+      0.8,
+      1.0,
+      0.8,
+      1.0
+     ],
+     "trend": {
+      "direction": "decreasing",
+      "slope": -0.011428571428571427,
+      "strength": 0.20701966780270628,
+      "correlation": -0.20701966780270628
+     },
+     "average": 0.9333333333333333,
+     "latest": 1.0,
+     "change_from_first": 0.0
+    },
+    "duration": {
+     "values": [
+      75,
+      60,
+      90,
+      45,
+      105,
+      70
+     ],
+     "trend": {
+      "direction": "increasing",
+      "slope": 1.8571428571428572,
+      "strength": 0.16303156831535928,
+      "correlation": 0.16303156831535928
+     },
+     "average": 74.16666666666667,
+     "latest": 70,
+     "change_from_first": -0.06666666666666667
+    },
+    "positive_sentiment": {
+     "values": [
+      0.6666666666666666,
+      0.6666666666666666,
+      0.3333333333333333,
+      0.5,
+      0.75,
+      0.6666666666666666
+     ],
+     "trend": {
+      "direction": "increasing",
+      "slope": 0.01190476190476191,
+      "strength": 0.14565852997686485,
+      "correlation": 0.14565852997686485
+     },
+     "average": 0.5972222222222222,
+     "latest": 0.6666666666666666,
+     "change_from_first": 0.0
+    },
+    "negative_sentiment": {
+     "values": [
+      0.3333333333333333,
+      0.16666666666666666,
+      0.3333333333333333,
+      0.5,
+      0.25,
+      0.3333333333333333
+     ],
+     "trend": {
+      "direction": "increasing",
+      "slope": 0.011904761904761906,
+      "strength": 0.20107527656666596,
+      "correlation": 0.20107527656666596
+     },
+     "average": 0.3194444444444444,
+     "latest": 0.3333333333333333,
+     "change_from_first": 0.0
+    },
+    "total_items_discussed": {
+     "values": [
+      9,
+      9,
+      9,
+      8,
+      9,
+      10
+     ],
+     "trend": {
+      "direction": "increasing",
+      "slope": 0.11428571428571428,
+      "strength": 0.3380617018914066,
+      "correlation": 0.3380617018914066
+     },
+     "average": 9,
+     "latest": 10,
+     "change_from_first": 0.1111111111111111
+    },
+    "action_item_completion": {
+     "values": [
+      0.6666666666666666,
+      0.5,
+      0.6666666666666666,
+      0.5,
+      0.3333333333333333
+     ],
+     "trend": {
+      "direction": "decreasing",
+      "slope": -0.06666666666666667,
+      "strength": 0.7559289460184545,
+      "correlation": -0.7559289460184545
+     },
+     "average": 0.5333333333333333,
+     "latest": 0.3333333333333333
+    }
+   },
+   "team_maturity_score": {
+    "score": 94.66666666666666,
+    "level": "high_performing",
+    "indicators": {
+     "action_item_focus": 100,
+     "sentiment_balance": 100,
+     "theme_consistency": 100,
+     "participation": 93.33333333333333,
+     "follow_through": 80
+    }
+   },
+   "retrospective_quality_trend": {
+    "quality_scores": [
+     86.11111111111111,
+     86.11111111111111,
+     81.11111111111111,
+     74.375,
+     71.11111111111111,
+     85.0
+    ],
+    "average_quality": 80.63657407407408,
+    "trend": {
+     "direction": "decreasing",
+     "slope": -1.6369047619047625,
+     "strength": 0.47349572127908773,
+     "correlation": -0.47349572127908773
+    },
+    "latest_quality": 85.0
+   },
+   "improvement_velocity": {
+    "velocity": "moderate",
+    "velocity_score": 0.7,
+    "theme_resolution_rate": 0.5,
+    "action_efficiency": 1.0,
+    "resolved_themes": 2,
+    "persistent_themes": 2
+   }
+  },
+  "recommendations": [
+   "CRITICAL: Low action item completion rate (<50%). Reduce action items per retro and focus on realistic, achievable goals.",
+   "High overdue rate suggests unrealistic timelines. Review estimation and prioritization process.",
+   "Excellent retrospective maturity! Share practices with other teams and focus on innovation.",
+   "Retrospective quality is declining. Consider changing facilitation approach or addressing team engagement issues."
+  ]
+ }
+}

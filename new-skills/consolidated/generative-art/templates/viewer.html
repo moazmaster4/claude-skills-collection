@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  GENERATIVE ART VIEWER — REQUIRED STARTING POINT
+  ============================================================================
+  This file is the LITERAL FOUNDATION for every generative-art artifact.
+
+  FIXED — keep these EXACTLY as shown (do not restyle, reorder, or rename):
+    * Layout: header on top, sidebar (left) with the four sections below,
+      main canvas area filling the rest.
+    * Anthropic branding: Poppins (UI) + Lora (display) fonts, light warm
+      palette, soft gradient backdrop. Never switch to a dark theme or
+      system fonts.
+    * Sidebar section order:  1. Seed  ->  2. Parameters  ->  3. Colors  ->  4. Actions
+    * Section 1 (Seed):   display + Previous / Next / Random + jump input + Go
+    * Section 4 (Actions): Regenerate / Reset / Download PNG
+
+  VARIABLE — replace these, and ONLY these:
+    * V-ALGO   : the entire p5.js algorithm (params object, classes, setup, draw)
+    * V-PARAMS : the control-group blocks inside the Parameters section
+    * V-COLORS : the color-picker block — DELETE the whole Colors section if
+                 the piece uses a fixed palette or is monochrome
+  ============================================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generative Art Viewer</title>
+
+  <!-- p5.js from CDN. The ONE permitted external dependency. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:            #F7F4EF;
+      --bg-gradient-a: #FAF8F4;
+      --bg-gradient-b: #F1ECE4;
+      --ink:           #1F1E1C;
+      --ink-soft:      #54504A;
+      --ink-faint:     #8C867D;
+      --line:          #E2DBD0;
+      --surface:       #FFFFFF;
+      --accent:        #C96342;
+      --accent-soft:   #F3E2DA;
+      --radius:        10px;
+      --shadow:        0 1px 2px rgba(31,30,28,.05), 0 8px 24px rgba(31,30,28,.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, var(--bg-gradient-a), var(--bg-gradient-b));
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- header (FIXED) ---- */
+    header {
+      padding: 18px 28px;
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.55);
+      backdrop-filter: blur(6px);
+    }
+    header h1 {
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 600;
+      font-size: 1.35rem;
+      letter-spacing: .01em;
+    }
+    header .subtitle {
+      font-size: .8rem;
+      color: var(--ink-faint);
+      font-weight: 300;
+    }
+
+    /* ---- shell: sidebar + canvas (FIXED) ---- */
+    .shell { flex: 1; display: flex; min-height: 0; }
+
+    aside {
+      width: 300px;
+      flex: 0 0 300px;
+      padding: 22px 20px 40px;
+      border-right: 1px solid var(--line);
+      background: rgba(255,255,255,.5);
+      overflow-y: auto;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      min-width: 0;
+    }
+
+    #canvas-frame {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      max-width: 100%;
+      max-height: 100%;
+    }
+    #canvas-frame canvas { display: block; }
+
+    /* ---- sidebar sections (FIXED structure) ---- */
+    .section { margin-bottom: 30px; }
+    .section h2 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .seed-display {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.5rem;
+      text-align: center;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      letter-spacing: .04em;
+    }
+
+    .btn-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .btn-row.three button { flex: 1; }
+
+    button {
+      font-family: 'Poppins', sans-serif;
+      font-size: .8rem;
+      font-weight: 500;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+    button:hover { background: var(--accent-soft); border-color: var(--accent); }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    button.primary:hover { background: #B4522F; }
+    button.wide { width: 100%; }
+
+    .jump-row { display: flex; gap: 8px; }
+    .jump-row input {
+      flex: 1;
+      font-family: 'Poppins', sans-serif;
+      font-size: .85rem;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    /* ---- control groups (VARIABLE content, FIXED styling) ---- */
+    .control-group { margin-bottom: 14px; }
+    .control-group label {
+      display: block;
+      font-size: .78rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-bottom: 5px;
+    }
+    .control-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+    .value-display {
+      display: block;
+      font-size: .72rem;
+      color: var(--ink-faint);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .control-group input[type="color"] {
+      width: 100%;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1 id="artwork-title">Artwork Title</h1>
+    <span class="subtitle">Generative Art &middot; p5.js</span>
+  </header>
+
+  <div class="shell">
+    <aside>
+      <!-- ==================== 1. SEED (FIXED — do not change) ==================== -->
+      <div class="section">
+        <h2>Seed</h2>
+        <div class="seed-display" id="seed-display">12345</div>
+        <div class="btn-row three">
+          <button id="btn-prev"  onclick="stepSeed(-1)">&#8592; Prev</button>
+          <button id="btn-random" onclick="randomSeedNav()">Random</button>
+          <button id="btn-next"  onclick="stepSeed(1)">Next &#8594;</button>
+        </div>
+        <div class="jump-row">
+          <input id="seed-input" type="number" placeholder="Jump to seed&hellip;">
+          <button onclick="jumpSeed()">Go</button>
+        </div>
+      </div>
+
+      <!-- ==================== 2. PARAMETERS (V-PARAMS — replace) ==================== -->
+      <div class="section">
+        <h2>Parameters</h2>
+        <!-- V-PARAMS: one control-group per tunable parameter. Example: -->
+        <div class="control-group">
+          <label>Particle Count <span class="value-display" id="count-value">800</span></label>
+          <input type="range" id="count" min="100" max="3000" step="100" value="800"
+                 oninput="updateParam('count', this.value)">
+        </div>
+        <div class="control-group">
+          <label>Noise Scale <span class="value-display" id="scale-value">0.005</span></label>
+          <input type="range" id="scale" min="0.001" max="0.02" step="0.0005" value="0.005"
+                 oninput="updateParam('scale', this.value)">
+        </div>
+      </div>
+
+      <!-- ==================== 3. COLORS (V-COLORS — optional) ==================== -->
+      <div class="section">
+        <h2>Colors</h2>
+        <!-- V-COLORS: keep, fix the palette in code, or DELETE this whole section. -->
+        <div class="control-group">
+          <label>Fast / Bright</label>
+          <input type="color" id="color-fast" value="#C96342" onchange="updateColor('fast', this.value)">
+        </div>
+        <div class="control-group">
+          <label>Slow / Shadow</label>
+          <input type="color" id="color-slow" value="#2E3B4E" onchange="updateColor('slow', this.value)">
+        </div>
+      </div>
+
+      <!-- ==================== 4. ACTIONS (FIXED — do not change) ==================== -->
+      <div class="section">
+        <h2>Actions</h2>
+        <div class="btn-row" style="flex-direction:column;gap:8px;">
+          <button class="primary wide" onclick="regenerate()">Regenerate</button>
+          <button class="wide" onclick="resetParams()">Reset</button>
+          <button class="wide" onclick="downloadPNG()">Download PNG</button>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <div id="canvas-frame"></div>
+    </main>
+  </div>
+
+  <script>
+    /* =====================================================================
+       V-ALGO — REPLACE EVERYTHING BELOW THIS LINE WITH YOUR ALGORITHM.
+       The code here is a reference implementation of the seeded-randomness
+       and UI-binding contract, NOT a pattern to copy. Build what the
+       algorithmic philosophy demands.
+       ===================================================================== */
+
+    // --- parameters: always carry `seed`; defaults are the Reset target ---
+    const DEFAULTS = { seed: 12345, count: 800, scale: 0.005 };
+    let params = Object.assign({}, DEFAULTS);
+    let palette = { fast: '#C96342', slow: '#2E3B4E' };
+
+    let particles = [];
+
+    class Particle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = random(width); this.y = random(height);
+        this.px = this.x; this.py = this.y;
+        this.life = random(60, 220);
+      }
+      step() {
+        let a = noise(this.x * params.scale, this.y * params.scale, frameCount * 0.002) * TWO_PI * 2;
+        this.px = this.x; this.py = this.y;
+        this.x += cos(a) * 1.4; this.y += sin(a) * 1.4;
+        if (--this.life <= 0 || this.x < 0 || this.x > width || this.y < 0 || this.y > height) this.reset();
+      }
+      draw() {
+        let speed = dist(this.x, this.y, this.px, this.py);
+        let c = lerpColor(color(palette.slow), color(palette.fast), constrain(speed, 0, 1.6) / 1.6);
+        stroke(c); strokeWeight(1.1);
+        line(this.px, this.py, this.x, this.y);
+      }
+    }
+
+    function applySeed() {
+      randomSeed(params.seed);
+      noiseSeed(params.seed);
+      document.getElementById('seed-display').textContent = params.seed;
+    }
+
+    function build() {
+      applySeed();
+      particles = [];
+      for (let i = 0; i < params.count; i++) particles.push(new Particle());
+    }
+
+    function setup() {
+      let s = min(windowWidth - 380, windowHeight - 140, 1200);
+      let cnv = createCanvas(s, s);
+      cnv.parent('canvas-frame');
+      colorMode(RGB, 255, 255, 255, 1);
+      background(255);
+      build();
+    }
+
+    function draw() {
+      for (let p of particles) { p.step(); p.draw(); }
+    }
+
+    /* ---- UI bindings (FIXED contract; keep these working) ---- */
+    function updateParam(key, val) {
+      params[key] = parseFloat(val);
+      let el = document.getElementById(key + '-value');
+      if (el) el.textContent = val;
+      if (key === 'count') build();
+    }
+    function updateColor(key, val) { palette[key] = val; }
+
+    function stepSeed(d) { params.seed += d; build(); }
+    function randomSeedNav() { params.seed = floor(random(1e9)); build(); }
+    function jumpSeed() {
+      let v = parseInt(document.getElementById('seed-input').value, 10);
+      if (!isNaN(v)) { params.seed = v; build(); }
+    }
+    function regenerate() { background(255); build(); }
+    function resetParams() {
+      params = Object.assign({}, DEFAULTS);
+      location.hash = params.seed;
+      location.reload();
+    }
+    function downloadPNG() { saveCanvas('generative-art-seed-' + params.seed, 'png'); }
+
+    /* Gallery Mode (optional): renders seeds 1..N as a contact sheet.
+       Enable only when the user asks for a variation overview. */
+    /*
+    function galleryMode(n = 12) {
+      let cols = 4, cell = 220, rows = ceil(n / cols);
+      let g = createGraphics(cols * cell, rows * cell);
+      for (let i = 0; i < n; i++) {
+        randomSeed(i + 1); noiseSeed(i + 1);
+        let gx = (i % cols) * cell, gy = floor(i / cols) * cell;
+        g.noStroke(); g.fill(245); g.rect(gx, gy, cell, cell);
+        g.push(); g.translate(gx, gy);
+        g.fill(200, 80, 60); g.ellipse(cell/2, cell/2, 40 + ((i*37)%120));
+        g.pop();
+      }
+      g.save('gallery.png');
+    }
+    */
+  </script>
+</body>
+</html>

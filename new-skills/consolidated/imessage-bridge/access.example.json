@@ -1,0 +1,17 @@
+{
+  "dmPolicy": "allowlist",
+  "allowFrom": [
+    "+15551234567",
+    "friend@icloud.com"
+  ],
+  "groups": {
+    "iMessage;+;chat123456789012345678": {
+      "requireMention": true,
+      "allowFrom": []
+    }
+  },
+  "pending": {},
+  "mentionPatterns": ["^claude\\b", "@assistant"],
+  "textChunkLimit": 10000,
+  "chunkMode": "newline"
+}

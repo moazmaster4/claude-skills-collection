@@ -1,0 +1,2 @@
+{"id": "summarizer-001", "input": "Support ticket text here...", "expected": "Expected output or grading criterion here", "eval_type": "exact_match|contains|llm_judge|semantic|schema|human", "category": "happy_path|edge_case|failure_mode", "notes": "Why this case is in the set"}
+{"id": "summarizer-002", "input": "Edge case input (empty, adversarial, out-of-domain)...", "expected": "...", "eval_type": "schema", "category": "edge_case", "notes": "Added from production regression on 2026-03-15"}

@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alert Configuration Analysis Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .header { background: #f4f4f4; padding: 20px; border-radius: 5px; }
+        .section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .critical { border-left: 5px solid #ff0000; }
+        .warning { border-left: 5px solid #ff9900; }
+        .info { border-left: 5px solid #0066cc; }
+        .success { border-left: 5px solid #00aa00; }
+        ul { margin: 10px 0; }
+        li { margin: 5px 0; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Alert Configuration Analysis Report</h1>
+        <p>Generated: 2026-09-22T00:36:37.872309Z</p>
+        <p>Total Alerts Analyzed: 10</p>
+    </div>
+    
+    <div class="section critical">
+        <h2>Overall Recommendations</h2>
+        <ul>
+        <li>HIGH PRIORITY: Address critical monitoring gaps</li><li>Optimize 6 noisy alerts to reduce false positives</li><li>Remove or consolidate 2 duplicate alert groups</li><li>Implement proper alert routing and escalation policies</li><li>Create runbooks for all production alerts</li><li>Set up alert effectiveness monitoring and regular reviews</li>
+        </ul>
+    </div>
+    
+    <div class="section warning">
+        <h2>Alert Fatigue Assessment</h2>
+        <p><strong>Risk Level:</strong> MEDIUM</p>
+        <p><strong>Risk Factors:</strong></p>
+        <ul>
+        <li>Many alerts lack runbooks</li>
+        </ul>
+    </div>
+    
+    <div class="section info">
+        <h2>Noisy Alerts (6)</h2>
+        <div><strong>HighCPUUsage</strong> (Score: 11)<ul><li>Very short evaluation interval</li><li>No 'for' clause - may cause alert flapping</li><li>High firing rate: 15.2 times/day</li><li>High false positive rate: 80.0%</li></ul></div><div><strong>VeryLowErrorRate</strong> (Score: 11)<ul><li>Very short evaluation interval</li><li>No 'for' clause - may cause alert flapping</li><li>High firing rate: 25.0 times/day</li><li>High false positive rate: 95.0%</li></ul></div><div><strong>HighMemoryUsage</strong> (Score: 8)<ul><li>Very short evaluation interval</li><li>No 'for' clause - may cause alert flapping</li><li>High false positive rate: 60.0%</li></ul></div><div><strong>DiskUsageHigh</strong> (Score: 8)<ul><li>Very short evaluation interval</li><li>No 'for' clause - may cause alert flapping</li><li>High false positive rate: 40.0%</li></ul></div><div><strong>LowTraffic</strong> (Score: 7)<ul><li>High firing rate: 12.0 times/day</li><li>High false positive rate: 90.0%</li></ul></div>
+    </div>
+    
+    <div class="section info">
+        <h2>Coverage Gaps</h2>
+        <p><strong>Missing Categories:</strong> security, business_metrics</p>
+        <p><strong>Missing Golden Signals:</strong> errors</p>
+        <p><strong>Critical Gaps:</strong> 1</p>
+    </div>
+    
+</body>
+</html>
+        

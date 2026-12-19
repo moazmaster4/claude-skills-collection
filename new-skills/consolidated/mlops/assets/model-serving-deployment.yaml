@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-serving
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: model-serving
+  template:
+    metadata:
+      labels:
+        app: model-serving
+    spec:
+      containers:
+      - name: model
+        image: model:v1.0.0
+        ports:
+        - containerPort: 8080
+        resources:
+          requests:
+            memory: "2Gi"
+            cpu: "1"
+          limits:
+            memory: "4Gi"
+            cpu: "2"
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 5
+        # Liveness is deliberately NOT set to the same /health path as
+        # readiness: a slow model warm-up would otherwise get the pod
+        # killed before it became ready.
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: model-serving
+spec:
+  selector:
+    app: model-serving
+  ports:
+  - port: 8080
+    targetPort: 8080

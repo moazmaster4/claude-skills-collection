@@ -1,0 +1,506 @@
+{
+  "quarter": "Q3 2026",
+  "strategy": "growth",
+  "company": {
+    "level": "Company",
+    "quarter": "Q3 2026",
+    "strategy": "growth",
+    "objectives": [
+      {
+        "id": "CO-1",
+        "title": "Accelerate user acquisition and market expansion",
+        "key_results": [
+          {
+            "id": "CO-1-KR1",
+            "title": "Increase MAU from 100,000 to 150,000",
+            "current": 100000,
+            "target": 150000,
+            "unit": "users",
+            "status": "not_started"
+          },
+          {
+            "id": "CO-1-KR2",
+            "title": "Achieve 15% MoM growth rate",
+            "current": 0,
+            "target": 15,
+            "unit": "%",
+            "status": "not_started"
+          },
+          {
+            "id": "CO-1-KR3",
+            "title": "Expand to 3 new markets",
+            "current": 0,
+            "target": 3,
+            "unit": "markets",
+            "status": "not_started"
+          }
+        ],
+        "owner": "CEO",
+        "status": "draft"
+      },
+      {
+        "id": "CO-2",
+        "title": "Achieve product-market fit in new segments",
+        "key_results": [
+          {
+            "id": "CO-2-KR1",
+            "title": "Reach 5,000 users in target segment",
+            "current": 0,
+            "target": 5000,
+            "unit": "users",
+            "status": "not_started"
+          },
+          {
+            "id": "CO-2-KR2",
+            "title": "Improve activation rate from 42% to 60%",
+            "current": 42,
+            "target": 60,
+            "unit": "%",
+            "status": "not_started"
+          },
+          {
+            "id": "CO-2-KR3",
+            "title": "Validate 3 priority use cases",
+            "current": 0,
+            "target": 3,
+            "unit": "use cases",
+            "status": "not_started"
+          }
+        ],
+        "owner": "CEO",
+        "status": "draft"
+      },
+      {
+        "id": "CO-3",
+        "title": "Build sustainable growth engine",
+        "key_results": [
+          {
+            "id": "CO-3-KR1",
+            "title": "Reduce CAC by 20%",
+            "current": 0,
+            "target": 20,
+            "unit": "%",
+            "status": "not_started"
+          },
+          {
+            "id": "CO-3-KR2",
+            "title": "Increase viral coefficient from 0.8 to 1.2",
+            "current": 0.8,
+            "target": 1.2,
+            "unit": "coefficient",
+            "status": "not_started"
+          },
+          {
+            "id": "CO-3-KR3",
+            "title": "Grow organic acquisition share from 25% to 40%",
+            "current": 25,
+            "target": 40,
+            "unit": "%",
+            "status": "not_started"
+          }
+        ],
+        "owner": "CEO",
+        "status": "draft"
+      }
+    ]
+  },
+  "product": {
+    "level": "Product",
+    "quarter": "Q3 2026",
+    "parent": "Company",
+    "contribution": 0.3,
+    "objectives": [
+      {
+        "id": "PO-1",
+        "title": "Build viral product features that drive acquisition",
+        "parent_objective": "CO-1",
+        "key_results": [
+          {
+            "id": "PO-1-KR1",
+            "title": "Contribute 45,000 toward MAU (company target: 150,000)",
+            "contributes_to": "CO-1-KR1",
+            "current": 100000,
+            "target": 45000.0,
+            "unit": "users",
+            "target_basis": "proportional",
+            "contribution_pct": 30.0,
+            "status": "not_started"
+          },
+          {
+            "id": "PO-1-KR2",
+            "title": "Achieve 15% MoM feature adoption rate",
+            "contributes_to": "CO-1-KR2",
+            "current": 0,
+            "target": 15,
+            "unit": "%",
+            "target_basis": "shared",
+            "contribution_pct": 30.0,
+            "status": "not_started"
+          },
+          {
+            "id": "PO-1-KR3",
+            "title": "Expand to 3 new markets",
+            "contributes_to": "CO-1-KR3",
+            "current": 0,
+            "target": 3,
+            "unit": "markets",
+            "target_basis": "shared",
+            "contribution_pct": 30.0,
+            "status": "not_started"
+          }
+        ],
+        "owner": "Head of Product",
+        "status": "draft"
+      },
+      {
+        "id": "PO-2",
+        "title": "Validate product hypotheses in target segments",
+        "parent_objective": "CO-2",
+        "key_results": [
+          {
+            "id": "PO-2-KR1",
+            "title": "Contribute 1,500 toward segment users (company target: 5,000)",
+            "contributes_to": "CO-2-KR1",
+            "current": 0,
+            "target": 1500.0,
+            "unit": "users",
+            "target_basis": "proportional",
+            "contribution_pct": 30.0,
+            "status": "not_started"
+          },
+          {
+            "id": "PO-2-KR2",
+            "title": "Improve activation rate from 42% to 60%",
+            "contributes_to": "CO-2-KR2",
+            "current": 42,
+            "target": 60,
+            "unit": "%",
+            "target_basis": "shared",
+            "contribution_pct": 30.0,
+            "status": "not_started"
+          },
+          {
+            "id": "PO-2-KR3",
+            "title": "Validate 3 priority use cases",
+            "contributes_to": "CO-2-KR3",
+            "current": 0,
+            "target": 3,
+            "unit": "use cases",
+            "target_basis": "shared",
+            "contribution_pct": 30.0,
+            "status": "not_started"
+          }
+        ],
+        "owner": "Head of Product",
+        "status": "draft"
+      },
+      {
+        "id": "PO-3",
+        "title": "Create product-led growth loops",
+        "parent_objective": "CO-3",
+        "key_results": [
+          {
+            "id": "PO-3-KR1",
+            "title": "Reduce CAC by 20%",
+            "contributes_to": "CO-3-KR1",
+            "current": 0,
+            "target": 20,
+            "unit": "%",
+            "target_basis": "shared",
+            "contribution_pct": 30.0,
+            "status": "not_started"
+          },
+          {
+            "id": "PO-3-KR2",
+            "title": "Increase viral coefficient from 0.8 to 1.2",
+            "contributes_to": "CO-3-KR2",
+            "current": 0.8,
+            "target": 1.2,
+            "unit": "coefficient",
+            "target_basis": "shared",
+            "contribution_pct": 30.0,
+            "status": "not_started"
+          },
+          {
+            "id": "PO-3-KR3",
+            "title": "Grow organic acquisition share from 25% to 40%",
+            "contributes_to": "CO-3-KR3",
+            "current": 25,
+            "target": 40,
+            "unit": "%",
+            "target_basis": "shared",
+            "contribution_pct": 30.0,
+            "status": "not_started"
+          }
+        ],
+        "owner": "Head of Product",
+        "status": "draft"
+      }
+    ]
+  },
+  "teams": [
+    {
+      "level": "Team",
+      "team": "Growth",
+      "quarter": "Q3 2026",
+      "parent": "Product",
+      "contribution": 0.25,
+      "objectives": [
+        {
+          "id": "GRO-1",
+          "title": "Build viral product features that drive acquisition through growth loops",
+          "parent_objective": "PO-1",
+          "key_results": [
+            {
+              "id": "GRO-1-KR1",
+              "title": "Contribute 11,250 toward MAU (product-level target: 45,000)",
+              "contributes_to": "PO-1-KR1",
+              "current": 100000,
+              "target": 11250.0,
+              "unit": "users",
+              "target_basis": "proportional",
+              "status": "not_started"
+            },
+            {
+              "id": "GRO-1-KR2",
+              "title": "[Growth] Achieve 15% MoM growth rate",
+              "contributes_to": "PO-1-KR2",
+              "current": 0,
+              "target": 15,
+              "unit": "%",
+              "target_basis": "shared",
+              "status": "not_started"
+            }
+          ],
+          "owner": "Growth PM",
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "level": "Team",
+      "team": "Platform",
+      "quarter": "Q3 2026",
+      "parent": "Product",
+      "contribution": 0.25,
+      "objectives": [
+        {
+          "id": "PLA-1",
+          "title": "Build viral product features that drive acquisition through scalable infrastructure",
+          "parent_objective": "PO-1",
+          "key_results": [
+            {
+              "id": "PLA-1-KR1",
+              "title": "Contribute 11,250 toward MAU (product-level target: 45,000)",
+              "contributes_to": "PO-1-KR1",
+              "current": 100000,
+              "target": 11250.0,
+              "unit": "users",
+              "target_basis": "proportional",
+              "status": "not_started"
+            },
+            {
+              "id": "PLA-1-KR2",
+              "title": "[Platform] Achieve 15% MoM growth rate",
+              "contributes_to": "PO-1-KR2",
+              "current": 0,
+              "target": 15,
+              "unit": "%",
+              "target_basis": "shared",
+              "status": "not_started"
+            }
+          ],
+          "owner": "Platform PM",
+          "status": "draft"
+        },
+        {
+          "id": "PLA-2",
+          "title": "Validate product hypotheses in target segments through scalable infrastructure",
+          "parent_objective": "PO-2",
+          "key_results": [
+            {
+              "id": "PLA-2-KR1",
+              "title": "Contribute 375 toward segment users (product-level target: 1,500)",
+              "contributes_to": "PO-2-KR1",
+              "current": 0,
+              "target": 375.0,
+              "unit": "users",
+              "target_basis": "proportional",
+              "status": "not_started"
+            },
+            {
+              "id": "PLA-2-KR2",
+              "title": "[Platform] Improve activation rate from 42% to 60%",
+              "contributes_to": "PO-2-KR2",
+              "current": 42,
+              "target": 60,
+              "unit": "%",
+              "target_basis": "shared",
+              "status": "not_started"
+            }
+          ],
+          "owner": "Platform PM",
+          "status": "draft"
+        },
+        {
+          "id": "PLA-3",
+          "title": "Create product-led growth loops through scalable infrastructure",
+          "parent_objective": "PO-3",
+          "key_results": [
+            {
+              "id": "PLA-3-KR1",
+              "title": "[Platform] Reduce CAC by 20%",
+              "contributes_to": "PO-3-KR1",
+              "current": 0,
+              "target": 20,
+              "unit": "%",
+              "target_basis": "shared",
+              "status": "not_started"
+            },
+            {
+              "id": "PLA-3-KR2",
+              "title": "[Platform] Increase viral coefficient from 0.8 to 1.2",
+              "contributes_to": "PO-3-KR2",
+              "current": 0.8,
+              "target": 1.2,
+              "unit": "coefficient",
+              "target_basis": "shared",
+              "status": "not_started"
+            }
+          ],
+          "owner": "Platform PM",
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "level": "Team",
+      "team": "Mobile",
+      "quarter": "Q3 2026",
+      "parent": "Product",
+      "contribution": 0.25,
+      "objectives": [
+        {
+          "id": "MOB-1",
+          "title": "Build viral product features that drive acquisition through mobile experience",
+          "parent_objective": "PO-1",
+          "key_results": [
+            {
+              "id": "MOB-1-KR1",
+              "title": "Contribute 11,250 toward MAU (product-level target: 45,000)",
+              "contributes_to": "PO-1-KR1",
+              "current": 100000,
+              "target": 11250.0,
+              "unit": "users",
+              "target_basis": "proportional",
+              "status": "not_started"
+            },
+            {
+              "id": "MOB-1-KR2",
+              "title": "[Mobile] Achieve 15% MoM growth rate",
+              "contributes_to": "PO-1-KR2",
+              "current": 0,
+              "target": 15,
+              "unit": "%",
+              "target_basis": "shared",
+              "status": "not_started"
+            }
+          ],
+          "owner": "Mobile PM",
+          "status": "draft"
+        }
+      ]
+    },
+    {
+      "level": "Team",
+      "team": "Data",
+      "quarter": "Q3 2026",
+      "parent": "Product",
+      "contribution": 0.25,
+      "objectives": [
+        {
+          "id": "DAT-1",
+          "title": "Build viral product features that drive acquisition through data and insights",
+          "parent_objective": "PO-1",
+          "key_results": [
+            {
+              "id": "DAT-1-KR1",
+              "title": "Contribute 11,250 toward MAU (product-level target: 45,000)",
+              "contributes_to": "PO-1-KR1",
+              "current": 100000,
+              "target": 11250.0,
+              "unit": "users",
+              "target_basis": "proportional",
+              "status": "not_started"
+            },
+            {
+              "id": "DAT-1-KR2",
+              "title": "[Data] Achieve 15% MoM growth rate",
+              "contributes_to": "PO-1-KR2",
+              "current": 0,
+              "target": 15,
+              "unit": "%",
+              "target_basis": "shared",
+              "status": "not_started"
+            }
+          ],
+          "owner": "Data PM",
+          "status": "draft"
+        },
+        {
+          "id": "DAT-3",
+          "title": "Create product-led growth loops through data and insights",
+          "parent_objective": "PO-3",
+          "key_results": [
+            {
+              "id": "DAT-3-KR1",
+              "title": "[Data] Reduce CAC by 20%",
+              "contributes_to": "PO-3-KR1",
+              "current": 0,
+              "target": 20,
+              "unit": "%",
+              "target_basis": "shared",
+              "status": "not_started"
+            },
+            {
+              "id": "DAT-3-KR2",
+              "title": "[Data] Increase viral coefficient from 0.8 to 1.2",
+              "contributes_to": "PO-3-KR2",
+              "current": 0.8,
+              "target": 1.2,
+              "unit": "coefficient",
+              "target_basis": "shared",
+              "status": "not_started"
+            }
+          ],
+          "owner": "Data PM",
+          "status": "draft"
+        }
+      ]
+    }
+  ],
+  "alignment_scores": {
+    "vertical_alignment": 100.0,
+    "horizontal_alignment": 66.7,
+    "coverage": 100.0,
+    "balance": 93.1,
+    "overall": 92.0
+  },
+  "summary": {
+    "total_objectives": 13,
+    "total_key_results": 32,
+    "company_objectives": 3,
+    "product_objectives": 3,
+    "team_objectives": 7,
+    "teams_involved": 4
+  },
+  "config": {
+    "teams": [
+      "Growth",
+      "Platform",
+      "Mobile",
+      "Data"
+    ],
+    "product_contribution": 0.3
+  }
+}

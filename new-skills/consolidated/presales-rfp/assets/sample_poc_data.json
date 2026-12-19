@@ -1,0 +1,70 @@
+{
+  "poc_name": "Acme Financial Services - Data Platform POC",
+  "customer": "Acme Financial Services",
+  "opportunity_value": "$450,000 ARR",
+  "complexity": "medium",
+  "start_date": "2026-04-06",
+  "duration_weeks": 5,
+  "champion": "Priya Raman, Director of Data Engineering",
+  "decision_maker": "CTO",
+  "num_integrations": 2,
+  "scope_items": [
+    {
+      "name": "Real-time fraud signal dashboard",
+      "metric": "Dashboard refresh latency from ingestion event to rendered tile",
+      "target": "< 5 seconds p95",
+      "category": "Performance",
+      "priority": "must-have"
+    },
+    {
+      "name": "PostgreSQL CDC into the analytics platform",
+      "metric": "Sync latency and error rate over 48-hour soak",
+      "target": "< 60 second latency, < 0.5% errored records",
+      "category": "Integration",
+      "priority": "must-have"
+    },
+    {
+      "name": "Self-service report building by a business analyst",
+      "metric": "Time for a trained analyst to build and share a report unassisted",
+      "target": "< 20 minutes with no SE intervention",
+      "category": "Usability",
+      "priority": "should-have"
+    },
+    {
+      "name": "Field-level encryption and audit trail for regulated datasets",
+      "metric": "Security review pass against the customer's control checklist",
+      "target": "All applicable controls satisfied",
+      "category": "Functionality",
+      "priority": "must-have"
+    }
+  ],
+  "success_criteria": [
+    {
+      "criterion": "All must-have scope items pass their targets",
+      "metric": "Percentage of must-have scope items passing",
+      "target": "100%",
+      "category": "Functionality",
+      "priority": "must-have"
+    },
+    {
+      "criterion": "API response time under expected concurrency",
+      "metric": "p95 response time at 200 concurrent users",
+      "target": "< 200ms",
+      "category": "Performance",
+      "priority": "must-have"
+    },
+    {
+      "criterion": "Stakeholder satisfaction",
+      "metric": "Weighted scorecard average across the 5 evaluation categories",
+      "target": ">= 3.5 / 5.0",
+      "category": "Usability",
+      "priority": "should-have"
+    }
+  ],
+  "stakeholders": [
+    { "name": "Priya Raman", "role": "Champion - Director of Data Engineering" },
+    { "name": "Marcus Webb", "role": "Technical Evaluator - Platform Architect" },
+    { "name": "CTO", "role": "Decision Maker" },
+    { "name": "Security & Compliance", "role": "Reviewer" }
+  ]
+}

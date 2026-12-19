@@ -1,0 +1,25 @@
+{
+  "security": {
+    "technology": "express-js",
+    "vulnerabilities": {
+      "cve_12mo": 8,
+      "cve_36mo": 22,
+      "critical": 1,
+      "high": 5,
+      "medium": 9,
+      "low": 7,
+      "avg_patch_days": 18
+    },
+    "security_features": {
+      "authentication": true,
+      "authorization": true,
+      "input_validation": true,
+      "rate_limiting": true,
+      "xss_protection": true,
+      "csrf_protection": true,
+      "security_headers": true,
+      "cors_configuration": true
+    },
+    "compliance_requirements": ["SOC2", "GDPR"]
+  }
+}

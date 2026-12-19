@@ -1,0 +1,16 @@
+{
+  "dmPolicy": "allowlist",
+  "allowFrom": ["412587349"],
+  "groups": {
+    "-1001654782309": {
+      "requireMention": true,
+      "allowFrom": []
+    }
+  },
+  "pending": {},
+  "mentionPatterns": ["^hey claude\\b"],
+  "ackReaction": "👀",
+  "replyToMode": "first",
+  "textChunkLimit": 4096,
+  "chunkMode": "newline"
+}

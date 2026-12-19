@@ -1,0 +1,83 @@
+{
+  "our_product": "Acme Data Platform",
+  "competitors": ["Nexalytics", "Datavisor"],
+  "comparison_context": "Acme Financial Services - Enterprise Data Analytics Platform RFP",
+  "customer_priorities": [
+    "Real-time ingestion from heterogeneous sources",
+    "Self-service analytics for business users",
+    "Regulatory audit trails and data governance"
+  ],
+  "categories": [
+    {
+      "name": "Data Integration",
+      "weight": 1.3,
+      "features": [
+        {
+          "name": "Real-time ingestion (APIs, DBs, streaming)",
+          "scores": { "Acme Data Platform": "full", "Nexalytics": "partial", "Datavisor": "limited" },
+          "evidence": { "Acme Data Platform": "Connector catalog, 200+ native sources", "Nexalytics": "Batch-first; streaming in beta" }
+        },
+        {
+          "name": "Change data capture (CDC) for real-time sync",
+          "scores": { "Acme Data Platform": "partial", "Nexalytics": "full", "Datavisor": "none" },
+          "evidence": { "Acme Data Platform": "Supported for major DBs; custom config for others", "Nexalytics": "Native CDC across all supported DBs" }
+        },
+        {
+          "name": "Visual ETL pipeline designer",
+          "scores": { "Acme Data Platform": "full", "Nexalytics": "full", "Datavisor": "partial" }
+        }
+      ]
+    },
+    {
+      "name": "Analytics & Visualization",
+      "weight": 1.2,
+      "features": [
+        {
+          "name": "Drag-and-drop dashboard builder",
+          "scores": { "Acme Data Platform": "full", "Nexalytics": "full", "Datavisor": "partial" }
+        },
+        {
+          "name": "Embedded white-labeled analytics",
+          "scores": { "Acme Data Platform": "partial", "Nexalytics": "full", "Datavisor": "partial" }
+        },
+        {
+          "name": "Natural-language query for business users",
+          "scores": { "Acme Data Platform": "planned", "Nexalytics": "full", "Datavisor": "none" },
+          "evidence": { "Acme Data Platform": "Roadmap Q3 2026 - DO NOT CLAIM AS AVAILABLE" }
+        }
+      ]
+    },
+    {
+      "name": "Security & Compliance",
+      "weight": 1.5,
+      "features": [
+        {
+          "name": "SAML 2.0 SSO and SCIM provisioning",
+          "scores": { "Acme Data Platform": "full", "Nexalytics": "full", "Datavisor": "partial" }
+        },
+        {
+          "name": "Field-level encryption at rest",
+          "scores": { "Acme Data Platform": "full", "Nexalytics": "partial", "Datavisor": "full" }
+        },
+        {
+          "name": "Immutable audit trail for regulated industries",
+          "scores": { "Acme Data Platform": "full", "Nexalytics": "limited", "Datavisor": "partial" }
+        }
+      ]
+    },
+    {
+      "name": "Support & Services",
+      "weight": 0.7,
+      "features": [
+        {
+          "name": "Dedicated solutions engineer through contract",
+          "scores": { "Acme Data Platform": "full", "Nexalytics": "partial", "Datavisor": "none" }
+        },
+        {
+          "name": "24x7 support with named SLA",
+          "scores": { "Acme Data Platform": "partial", "Nexalytics": "full", "Datavisor": "partial" }
+        }
+      ]
+    }
+  ]
+}

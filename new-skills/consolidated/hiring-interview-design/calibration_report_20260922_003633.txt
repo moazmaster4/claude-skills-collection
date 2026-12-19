@@ -1,0 +1,59 @@
+HIRING CALIBRATION ANALYSIS REPORT
+============================================================
+Analysis Type: Comprehensive
+Generated: 2026-09-22T00:36:33.229640
+
+DATA SUMMARY
+------------------------------
+Total Candidates: 20
+Unique Interviewers: 12
+Overall Hire Rate: 75.0%
+Average Score: 3.34
+Score Std Dev: 0.62
+
+CALIBRATION HEALTH SCORE
+------------------------------
+Overall Score: 0.492
+Health Category: Poor
+Priority Areas: bias, scoring_patterns
+
+BIAS ANALYSIS
+------------------------------
+Overall Bias Score: 0.900
+
+Demographic Bias Issues:
+  • Ethnicity: dict_keys(['hire_rate_disparity'])
+  • Previous Company Size: dict_keys(['hire_rate_disparity', 'scoring_disparity'])
+  • University Tier: dict_keys(['hire_rate_disparity', 'scoring_disparity'])
+
+CALIBRATION CONSISTENCY
+------------------------------
+Quality: Good
+Agreement Rate: 100.0%
+Score Std Dev: 0.099
+
+SCORING PATTERNS
+------------------------------
+Overall Assessment: Poor
+Mean Score: 3.34 (Target: 2.80)
+
+Score Distribution vs Expected:
+  Score 1: 2.0% (Expected: 10.0%)
+  Score 2: 15.0% (Expected: 25.0%)
+  Score 3: 49.0% (Expected: 45.0%)
+  Score 4: 34.0% (Expected: 20.0%)
+
+TOP RECOMMENDATIONS
+------------------------------
+1. Address Ethnicity Bias (High Priority)
+   Significant hire rate disparity detected for ethnicity. Implement structured interviews and diverse panels.
+   Actions: 4 specific action items
+2. Address Previous Company Size Bias (High Priority)
+   Significant hire rate disparity detected for previous_company_size. Implement structured interviews and diverse panels.
+   Actions: 4 specific action items
+3. Address University Tier Bias (High Priority)
+   Significant hire rate disparity detected for university_tier. Implement structured interviews and diverse panels.
+   Actions: 4 specific action items
+4. Adjust Scoring Standards (Medium Priority)
+   Scoring patterns deviate significantly from expected distribution
+   Actions: 4 specific action items

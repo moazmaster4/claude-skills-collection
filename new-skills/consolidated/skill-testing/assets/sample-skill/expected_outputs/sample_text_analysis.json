@@ -1,0 +1,13 @@
+{
+  "total_words": 130,
+  "unique_words": 104,
+  "total_characters": 855,
+  "lines": 23,
+  "average_word_length": 5.553846153846154,
+  "most_frequent": {
+    "word": "text",
+    "count": 5
+  },
+  "file": "assets/sample_text.txt",
+  "file_size": 855
+}

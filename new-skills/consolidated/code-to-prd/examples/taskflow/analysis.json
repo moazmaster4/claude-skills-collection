@@ -1,0 +1,222 @@
+{
+  "project": {
+    "root": "/root/skills_merged/code-to-prd/examples/taskflow",
+    "name": "taskflow",
+    "framework": "next",
+    "detected_frameworks": [
+      "react",
+      "next"
+    ],
+    "key_dependencies": {
+      "axios": "1.7.0",
+      "@tanstack/react-query": "5.40.0",
+      "tailwindcss": "3.4.0"
+    },
+    "stack_type": "fullstack"
+  },
+  "structure": {
+    "total_files": 10,
+    "components": {
+      "components": 4,
+      "modules": 6
+    },
+    "route_dirs": [
+      "/root/skills_merged/code-to-prd/examples/taskflow/app"
+    ],
+    "api_dirs": [
+      "/root/skills_merged/code-to-prd/examples/taskflow/src/services"
+    ],
+    "state_dirs": [],
+    "i18n_dirs": [],
+    "controller_dirs": [],
+    "model_dirs": [],
+    "dto_dirs": []
+  },
+  "routes": {
+    "count": 8,
+    "frontend_pages": [
+      {
+        "path": "/",
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/app/page.tsx",
+        "filesystem": true
+      },
+      {
+        "path": "/settings",
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/app/settings/page.tsx",
+        "filesystem": true
+      },
+      {
+        "path": "/users",
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/app/users/page.tsx",
+        "filesystem": true
+      },
+      {
+        "path": "/users/:id",
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/app/users/[id]/page.tsx",
+        "filesystem": true
+      }
+    ],
+    "backend_endpoints": [
+      {
+        "path": "/api/users",
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/app/api/users/route.ts",
+        "filesystem": true,
+        "type": "backend",
+        "method": "GET"
+      },
+      {
+        "path": "/api/users",
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/app/api/users/route.ts",
+        "filesystem": true,
+        "type": "backend",
+        "method": "POST"
+      },
+      {
+        "path": "/api/users/:id",
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/app/api/users/[id]/route.ts",
+        "filesystem": true,
+        "type": "backend",
+        "method": "DELETE"
+      },
+      {
+        "path": "/api/users/:id",
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/app/api/users/[id]/route.ts",
+        "filesystem": true,
+        "type": "backend",
+        "method": "GET"
+      }
+    ],
+    "pages": [
+      {
+        "path": "/",
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/app/page.tsx",
+        "filesystem": true
+      },
+      {
+        "path": "/settings",
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/app/settings/page.tsx",
+        "filesystem": true
+      },
+      {
+        "path": "/users",
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/app/users/page.tsx",
+        "filesystem": true
+      },
+      {
+        "path": "/users/:id",
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/app/users/[id]/page.tsx",
+        "filesystem": true
+      },
+      {
+        "path": "/api/users",
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/app/api/users/route.ts",
+        "filesystem": true,
+        "type": "backend",
+        "method": "GET"
+      },
+      {
+        "path": "/api/users",
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/app/api/users/route.ts",
+        "filesystem": true,
+        "type": "backend",
+        "method": "POST"
+      },
+      {
+        "path": "/api/users/:id",
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/app/api/users/[id]/route.ts",
+        "filesystem": true,
+        "type": "backend",
+        "method": "DELETE"
+      },
+      {
+        "path": "/api/users/:id",
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/app/api/users/[id]/route.ts",
+        "filesystem": true,
+        "type": "backend",
+        "method": "GET"
+      }
+    ]
+  },
+  "apis": {
+    "total": 3,
+    "integrated": 3,
+    "mock": 0,
+    "endpoints": [
+      {
+        "path": "/api/users",
+        "method": "GET",
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/src/services/user.ts",
+        "line": 5,
+        "integrated": true,
+        "mock_detected": false
+      },
+      {
+        "path": "/api/users",
+        "method": "POST",
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/src/services/user.ts",
+        "line": 10,
+        "integrated": true,
+        "mock_detected": false
+      },
+      {
+        "path": "/api/users",
+        "method": "DELETE",
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/src/services/user.ts",
+        "line": 12,
+        "integrated": true,
+        "mock_detected": false
+      }
+    ],
+    "mock_services": [
+      {
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/src/services/dashboard.ts",
+        "exports": [
+          "getStats"
+        ],
+        "note": "Mock/stub data with no real HTTP call found — reverse-engineer the required API spec from the data shape."
+      }
+    ]
+  },
+  "enums": {
+    "count": 2,
+    "definitions": [
+      {
+        "name": "UserRole",
+        "type": "enum",
+        "values": {
+          "ADMIN": "admin",
+          "MANAGER": "manager",
+          "USER": "user"
+        },
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/src/types/user.ts"
+      },
+      {
+        "name": "STATUS_MAP",
+        "type": "constant_map",
+        "values": {
+          "active": "Active",
+          "inactive": "Inactive",
+          "suspended": "Suspended"
+        },
+        "source": "/root/skills_merged/code-to-prd/examples/taskflow/src/constants/status.ts"
+      }
+    ]
+  },
+  "models": {
+    "count": 0,
+    "definitions": []
+  },
+  "summary": {
+    "pages": 4,
+    "backend_endpoints": 4,
+    "api_endpoints": 3,
+    "api_integrated": 3,
+    "api_mock": 0,
+    "mock_services": 1,
+    "enums": 2,
+    "models": 0,
+    "has_i18n": false,
+    "has_state_management": false,
+    "stack_type": "fullstack"
+  }
+}

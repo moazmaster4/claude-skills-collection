@@ -1,0 +1,11 @@
+{
+  "//": "Merge these into the app package.json. Requires: npm i react-email @react-email/components @react-email/render",
+  "//cli": "`email` is the binary shipped by the react-email package. Default --dir is ./emails and default --port is 3000; --dir should point at the directory that CONTAINS the template files.",
+  "scripts": {
+    "email:dev": "email dev --dir emails/templates --port 3001",
+    "email:build": "email export --dir emails/templates --outDir emails/out"
+  },
+  "devDependencies": {
+    "react-email": "^3.0.0"
+  }
+}
